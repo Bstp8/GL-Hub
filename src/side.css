@@ -9,7 +9,7 @@ body {
 
 [hidden] { display: none !important; }
 
-/* ---------- Panneau (même verre sombre que le widget) ---------- */
+
 .panel {
   height: 100vh;
   display: flex;
@@ -60,8 +60,6 @@ body {
 }
 
 .actions-left { display: flex; gap: 8px; }
-
-/* ---------- Champs glassy ---------- */
 .field {
   display: flex;
   align-items: center;
@@ -124,8 +122,6 @@ input::placeholder, textarea::placeholder { color: rgba(255, 255, 255, 0.3); }
   transition: color 0.2s;
 }
 .link-btn:hover { color: #fff; }
-
-/* ---------- Pièces jointes ---------- */
 .attachments {
   display: flex;
   flex-wrap: wrap;
@@ -168,7 +164,6 @@ input::placeholder, textarea::placeholder { color: rgba(255, 255, 255, 0.3); }
 .hint { min-height: 14px; font-size: 11px; opacity: 0.7; }
 .hint.error { color: #ff8a8a; opacity: 1; }
 
-/* ---------- Boutons ---------- */
 .icon-btn {
   position: relative;
   width: 34px;
@@ -225,7 +220,6 @@ input::placeholder, textarea::placeholder { color: rgba(255, 255, 255, 0.3); }
 .send-btn:active { transform: scale(0.97); }
 .send-btn:disabled { opacity: 0.5; cursor: default; }
 
-/* ---------- Lecture d'un mail ---------- */
 .reader {
   flex: 1;
   min-height: 0;
@@ -282,7 +276,7 @@ input::placeholder, textarea::placeholder { color: rgba(255, 255, 255, 0.3); }
   font-size: 13px;
   line-height: 1.6;
   opacity: 0.9;
-  white-space: pre-wrap;       /* respecte les retours à la ligne */
+  white-space: pre-wrap;   
   word-break: break-word;
   user-select: text;
 }

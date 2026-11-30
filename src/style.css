@@ -12,10 +12,6 @@ body {
   font-family: system-ui, sans-serif;
   user-select: none;
 }
-
-/* ============================================================
-   WIDGET (seul élément avec backdrop-filter)
-   ============================================================ */
 .widget {
   position: relative;
   height: 100vh;
@@ -51,10 +47,6 @@ body {
 .no-drag {
   -webkit-app-region: no-drag;
 }
-
-/* ============================================================
-   STATUT
-   ============================================================ */
 .status {
   display: flex;
   align-items: center;
@@ -81,9 +73,6 @@ body {
   box-shadow: none;
 }
 
-/* ============================================================
-   CONTENEURS (invisibles)
-   ============================================================ */
 .content {
   flex: 1;
   min-height: 0;
@@ -98,10 +87,6 @@ body {
   display: flex;
   flex-direction: column;
 }
-
-/* ============================================================
-   LISTE DE MAILS
-   ============================================================ */
 .mail-list {
   flex: 1;
   min-height: 0;
@@ -110,10 +95,9 @@ body {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 0 14px 8px 6px;   /* place pour la scrollbar et le rebond */
+  padding: 0 14px 8px 6px;
 }
 
-/* Chaque mail = petite carte glassy blanche (sans backdrop-filter) */
 .mail {
   position: relative;
   flex-shrink: 0;
@@ -122,7 +106,7 @@ body {
   padding: 9px 12px;
   border-radius: 14px;
   cursor: pointer;
-  overflow: hidden;          /* découpe le reflet aux coins arrondis */
+  overflow: hidden;          
 
   background: linear-gradient(
     135deg,
@@ -214,7 +198,6 @@ body {
   padding: 20px 0;
 }
 
-/* Barre de défilement discrète */
 .mail-list::-webkit-scrollbar { width: 6px; }
 .mail-list::-webkit-scrollbar-thumb {
   background: rgba(255, 255, 255, 0.15);
@@ -222,9 +205,6 @@ body {
 }
 .mail-list::-webkit-scrollbar-track { background: transparent; }
 
-/* ============================================================
-   ANIMATION D'APPARITION
-   ============================================================ */
 @keyframes mail-in {
   0% {
     opacity: 0;
@@ -245,7 +225,6 @@ body {
   }
 }
 
-/* Reflet de verre qui balaie le mail */
 .mail::after {
   content: "";
   position: absolute;
@@ -277,9 +256,6 @@ body {
   }
 }
 
-/* ============================================================
-   BARRE D'OUTILS
-   ============================================================ */
 .toolbar {
   display: flex;
   justify-content: center;
@@ -338,21 +314,20 @@ body {
   to { transform: rotate(360deg); }
 }
 
-/* Connexion en cours */
+
 .status.connecting .dot {
   background: #f5a623;
   animation: pulse 1s ease-in-out infinite;
 }
 @keyframes pulse { 50% { opacity: 0.35; } }
 
-/* Bouton "tout supprimer" armé (2e clic = confirmation) */
+
 #btn-clear.armed {
   color: #ff6b6b;
   background: rgba(255, 107, 107, 0.15);
   border-color: rgba(255, 107, 107, 0.4);
 }
 
-/* Message d'information / erreur */
 .toast {
   position: absolute;
   left: 14px;

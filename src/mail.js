@@ -13,7 +13,7 @@ window.api.onInit((m) => {
   $('email').textContent = m.email || '';
   $('time').textContent = m.time || '';
   $('avatar').textContent = (m.from || '?').trim().charAt(0).toUpperCase();
-  $('body').textContent = m.body || m.preview || ''; // textContent : pas d'injection HTML
+  $('body').textContent = m.body || m.preview || '';
 });
 
 $('btn-reply').addEventListener('click', () => {

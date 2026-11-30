@@ -1,10 +1,6 @@
 
 'use strict';
 
-/* ============================================================
-   STATUT GMAIL
-   ============================================================ */
-
 const statusEl = document.getElementById('status');
 const statusText = document.getElementById('status-text');
 const mailList = document.getElementById('mail-list');
@@ -24,10 +20,6 @@ function setConnected(connected, email = '') {
     ? `Connected${email ? ' · ' + email : ''}`
     : 'Disconnected';
 }
-
-/* ============================================================
-   CONNEXION GMAIL
-   ============================================================ */
 
 async function checkGmailStatus() {
   try {
@@ -58,10 +50,6 @@ statusEl.addEventListener('click', async () => {
     statusText.textContent = 'Connection failed';
   }
 });
-
-/* ============================================================
-   LISTE DES MAILS
-   ============================================================ */
 
 function renderMails(list) {
   mailList.innerHTML = '';
@@ -115,10 +103,6 @@ function renderMails(list) {
   });
 }
 
-/* ============================================================
-   CHARGEMENT GMAIL
-   ============================================================ */
-
 async function loadMails() {
   if (!gmailConnected) return;
 
@@ -133,10 +117,6 @@ async function loadMails() {
     mailList.innerHTML = '<div class="mail-empty">Erreur de chargement</div>';
   }
 }
-
-/* ============================================================
-   BARRE D'OUTILS
-   ============================================================ */
 
 document.getElementById('btn-compose').addEventListener('click', () => {
   window.api.openCompose({});
@@ -170,12 +150,8 @@ document.getElementById('btn-open').addEventListener('click', () => {
   window.api.openExternal('https://mail.google.com');
 });
 
-/* ============================================================
-   INITIALISATION
-   ============================================================ */
-
 checkGmailStatus();
-// Actualisation automatique des mails toutes les 30 secondes
+
 const AUTO_REFRESH_INTERVAL = 20_000;
 
 setInterval(async () => {

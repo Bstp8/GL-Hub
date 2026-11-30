@@ -41,8 +41,6 @@ function baseOptions(extra) {
   };
 }
 
-/* ---------- Fenêtre principale ---------- */
-
 function createMainWindow() {
   mainWin = new BrowserWindow(
     baseOptions({ width: MAIN_W, height: MAIN_H })
@@ -60,8 +58,6 @@ function createMainWindow() {
     }
   });
 }
-
-/* ---------- Fenêtre latérale ---------- */
 
 function positionSide() {
   if (!mainWin || !sideWin || sideWin.isDestroyed()) return;
@@ -114,8 +110,6 @@ function openSide(file, data) {
   });
 }
 
-/* ---------- IPC fenêtres ---------- */
-
 ipcMain.on('open-compose', (_e, data) => {
   openSide('compose.html', data);
 });
@@ -136,8 +130,6 @@ ipcMain.on('open-external', (_e, url) => {
   }
 });
 
-/* ---------- Pièces jointes ---------- */
-
 ipcMain.handle('pick-files', async (e) => {
   const win = BrowserWindow.fromWebContents(e.sender);
 
@@ -155,8 +147,6 @@ ipcMain.handle('pick-files', async (e) => {
   }));
 });
 
-/* ---------- Envoi Gmail ---------- */
-
 ipcMain.handle('send-mail', async (_e, mail) => {
   try {
     await gmail.sendMail(mail);
@@ -169,8 +159,6 @@ ipcMain.handle('send-mail', async (_e, mail) => {
     };
   }
 });
-
-/* ---------- GMAIL IPC ---------- */
 
 ipcMain.handle('gmail-status', async () => {
   return gmail.status();
@@ -195,8 +183,6 @@ ipcMain.handle('gmail-mark-read', async (_e, id) => {
 ipcMain.handle('gmail-trash', async (_e, ids) => {
   return gmail.trash(ids);
 });
-
-/* ---------- Démarrage ---------- */
 
 app.whenReady().then(() => {
   createMainWindow();

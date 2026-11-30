@@ -8,20 +8,17 @@ const fs = require('fs');
 const path = require('path');
 
 const SCOPES = [
-  'https://www.googleapis.com/auth/gmail.modify', // lire, marquer lu, corbeille
-  'https://www.googleapis.com/auth/gmail.send'    // envoyer
+  'https://www.googleapis.com/auth/gmail.modify', 
+  'https://www.googleapis.com/auth/gmail.send'    
 ];
 
-const MAX_ATTACH_TOTAL = 18 * 1024 * 1024; // ~25 Mo une fois encodé en base64
+const MAX_ATTACH_TOTAL = 18 * 1024 * 1024; 
 const EMAIL_RE = /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/;
 
-let stored = null;      // { tokens, email }
-let client = null;      // client OAuth authentifié
+let stored = null;      
+let client = null;     
 let connecting = false;
 
-/* ============================================================
-   IDENTIFIANTS GOOGLE (credentials.json)
-   ============================================================ */
 function loadCredentials() {
   const candidates = [
     path.join(app.getPath('userData'), 'credentials.json'),
@@ -39,9 +36,6 @@ function loadCredentials() {
   throw new Error('credentials.json introuvable (mets-le à côté de main.js).');
 }
 
-/* ============================================================
-   STOCKAGE DU TOKEN (chiffré avec safeStorage si disponible)
-   ============================================================ */
 const tokenFile = () => path.join(app.getPath('userData'), 'gmail-token.bin');
 
 function readStored() {
@@ -78,9 +72,6 @@ function clearSession() {
   try { fs.unlinkSync(tokenFile()); } catch {}
 }
 
-/* ============================================================
-   CLIENT OAUTH
-   ============================================================ */
 function getClient() {
   if (client) return client;
   const s = readStored();
@@ -89,7 +80,6 @@ function getClient() {
   const cred = loadCredentials();
   const c = new google.auth.OAuth2(cred.client_id, cred.client_secret);
   c.setCredentials(s.tokens);
-  // Google renouvelle l'access token tout seul : on sauvegarde le nouveau
   c.on('tokens', (t) => {
     const cur = readStored();
     if (cur) writeStored({ ...cur, tokens: { ...cur.tokens, ...t } });
@@ -109,9 +99,6 @@ function status() {
   return { connected: !!s, email: s ? s.email : '' };
 }
 
-/* ============================================================
-   CONNEXION (OAuth "application de bureau" : PKCE + redirection locale)
-   ============================================================ */
 const page = (title, text) =>
   `<!doctype html><meta charset="utf-8"><title>GL Hub</title>` +
   `<body style="font-family:system-ui;background:#14141c;color:#fff;display:grid;place-items:center;height:100vh;margin:0">` +
@@ -181,7 +168,7 @@ async function connect() {
 
     const url = oauth.generateAuthUrl({
       access_type: 'offline',
-      prompt: 'consent',            // force l'envoi d'un refresh token
+      prompt: 'consent',
       scope: SCOPES,
       state,
       code_challenge: codeChallenge,
@@ -204,7 +191,7 @@ async function connect() {
       .users.getProfile({ userId: 'me' });
 
     writeStored({ tokens, email: data.emailAddress });
-    client = null; // recréé depuis le stockage (avec l'écouteur de tokens)
+    client = null;
     return data.emailAddress;
   } finally {
     connecting = false;
@@ -222,9 +209,6 @@ async function disconnect() {
   clearSession();
 }
 
-/* ============================================================
-   OUTILS DE DÉCODAGE
-   ============================================================ */
 function decodeEntities(s) {
   const named = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
   return String(s).replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) => {
@@ -237,7 +221,7 @@ function decodeEntities(s) {
   });
 }
 
-// En-têtes encodés (=?UTF-8?B?...?=)
+
 function decodeWords(s) {
   return String(s)
     .replace(/\?=\s+=\?/g, '?==?')
@@ -325,9 +309,6 @@ function toMail(msg) {
   };
 }
 
-/* ============================================================
-   LECTURE / ACTIONS
-   ============================================================ */
 async function listInbox(max = 25) {
   const gmail = api();
   const { data } = await gmail.users.messages.list({
@@ -352,7 +333,7 @@ async function markRead(id) {
   });
 }
 
-// Corbeille (restaurable 30 jours dans Gmail)
+
 async function trash(ids) {
   if (!ids.length) return;
   await api().users.messages.batchModify({
@@ -361,10 +342,7 @@ async function trash(ids) {
   });
 }
 
-/* ============================================================
-   ENVOI (message MIME avec pièces jointes)
-   ============================================================ */
-const clean = (s) => String(s || '').replace(/[\r\n]+/g, ' ').trim(); // anti injection d'en-têtes
+const clean = (s) => String(s || '').replace(/[\r\n]+/g, ' ').trim(); 
 
 function encodeHeader(value) {
   const s = clean(value);

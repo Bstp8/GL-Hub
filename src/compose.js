@@ -16,7 +16,7 @@ let attachments = [];
 let isReply = false;
 let replyMeta = null;
 
-/* ---------- Utilitaires ---------- */
+
 function fmtSize(n) {
   if (n < 1024) return n + ' o';
   if (n < 1024 * 1024) return (n / 1024).toFixed(0) + ' Ko';
@@ -37,7 +37,7 @@ function showCcBcc() {
   els.fieldBcc.hidden = false;
 }
 
-/* ---------- Brouillon (gardé si on ferme la fenêtre) ---------- */
+
 function saveDraft() {
   if (isReply) return;
   try {
@@ -69,7 +69,7 @@ function loadDraft() {
   els[k].addEventListener('input', saveDraft)
 );
 
-/* ---------- Pièces jointes ---------- */
+
 function renderAttachments() {
   els.attachments.innerHTML = '';
   els.attachments.hidden = attachments.length === 0;
@@ -106,7 +106,7 @@ function renderAttachments() {
 }
 
 $('btn-attach').addEventListener('click', async () => {
-  const files = await window.api.pickFiles(); // ouvre le gestionnaire de fichiers
+  const files = await window.api.pickFiles();
   let total = attachments.reduce((s, a) => s + a.size, 0);
   showHint('');
 
@@ -122,7 +122,7 @@ $('btn-attach').addEventListener('click', async () => {
   renderAttachments();
 });
 
-/* ---------- Cc / Cci ---------- */
+
 $('btn-ccbcc').addEventListener('click', () => {
   const hidden = els.fieldCc.hidden;
   els.fieldCc.hidden = !hidden;
@@ -130,7 +130,7 @@ $('btn-ccbcc').addEventListener('click', () => {
   if (hidden) els.cc.focus();
 });
 
-/* ---------- Fermer / supprimer ---------- */
+
 $('btn-close').addEventListener('click', () => window.api.closeSide());
 
 document.addEventListener('keydown', (e) => {
@@ -138,7 +138,7 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) send();
 });
 
-// Double clic de sécurité (pas de popup) : 1er clic = rouge, 2e = supprime
+
 let discardArmed = false;
 let discardTimer = null;
 els.discard.addEventListener('click', () => {
@@ -158,7 +158,7 @@ els.discard.addEventListener('click', () => {
   window.api.closeSide();
 });
 
-/* ---------- Envoi ---------- */
+
 async function send() {
   const to = parseAddresses(els.to.value);
   const cc = parseAddresses(els.cc.value);
@@ -200,7 +200,7 @@ async function send() {
 
 els.send.addEventListener('click', send);
 
-/* ---------- Données reçues du main ---------- */
+
 window.api.onInit((data) => {
   isReply = !!data.reply;
   replyMeta = isReply
@@ -213,7 +213,7 @@ window.api.onInit((data) => {
     els.subject.value = data.subject || '';
     els.message.value = data.body || '';
     els.message.focus();
-    els.message.setSelectionRange(0, 0); // curseur avant la citation
+    els.message.setSelectionRange(0, 0); 
   } else {
     loadDraft();
     (els.to.value ? els.message : els.to).focus();
