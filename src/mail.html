@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+  <link rel="stylesheet" href="side.css">
+  <title>Mail</title>
+</head>
+<body>
+  <div class="panel">
+    <div class="panel-header">
+      <span class="panel-title">Message</span>
+      <button class="icon-btn" id="btn-close" title="Fermer" aria-label="Fermer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="reader">
+      <h1 class="reader-subject" id="subject"></h1>
+
+      <div class="reader-meta">
+        <div class="avatar" id="avatar"></div>
+        <div class="meta-text">
+          <div class="meta-from" id="from"></div>
+          <div class="meta-email" id="email"></div>
+        </div>
+        <div class="meta-time" id="time"></div>
+      </div>
+
+      <div class="reader-body" id="body"></div>
+    </div>
+
+    <div class="panel-actions">
+      <button class="send-btn" id="btn-reply">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+        <span>Répondre</span>
+      </button>
+    </div>
+  </div>
+  <script src="mail.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "glhub_beta",
+  "version": "1.0.0",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron . --no-sandbox"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-reload": "^2.0.0-alpha.1"
+  },
+  "dependencies": {
+    "googleapis": "^190.0.0"
+  }
+}

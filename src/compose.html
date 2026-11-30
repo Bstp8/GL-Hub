@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+  <link rel="stylesheet" href="side.css">
+  <title>Rédiger</title>
+</head>
+<body>
+  <div class="panel">
+    <div class="panel-header">
+      <span class="panel-title" id="title">Nouveau message</span>
+      <button class="icon-btn" id="btn-close" title="Fermer (le brouillon est gardé)" aria-label="Fermer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="panel-body">
+      <div class="field">
+        <label for="to">À</label>
+        <input id="to" type="text" placeholder="destinataire@mail.com" autocomplete="off">
+        <button class="link-btn" id="btn-ccbcc" type="button">Cc / Cci</button>
+      </div>
+      <div class="field" id="field-cc" hidden>
+        <label for="cc">Cc</label>
+        <input id="cc" type="text" autocomplete="off">
+      </div>
+      <div class="field" id="field-bcc" hidden>
+        <label for="bcc">Cci</label>
+        <input id="bcc" type="text" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="subject">Objet</label>
+        <input id="subject" type="text" placeholder="Objet du message" autocomplete="off">
+      </div>
+
+      <textarea id="message" placeholder="Écris ton message..."></textarea>
+
+      <div class="attachments" id="attachments" hidden></div>
+      <div class="hint" id="hint"></div>
+    </div>
+
+    <div class="panel-actions">
+      <div class="actions-left">
+        <button class="icon-btn" id="btn-discard" title="Supprimer le brouillon" aria-label="Supprimer le brouillon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-attach" title="Joindre un fichier" aria-label="Joindre un fichier">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg>
+          <span class="badge" id="attach-count" hidden>0</span>
+        </button>
+      </div>
+      <button class="send-btn" id="btn-send" title="Envoyer (Ctrl+Entrée)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg>
+        <span>Envoyer</span>
+      </button>
+    </div>
+  </div>
+  <script src="compose.js"></script>
+</body>
+</html>
